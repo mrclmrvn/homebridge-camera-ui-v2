@@ -380,7 +380,7 @@ Thank you for using camera.ui and to all who support this project! This version 
 ---
 
 <p align="center">
-If you like <a href="https://github.com/SeydX/homebridge-camera-ui" target="_blank" ><b>hombebride-camera-ui</b></a> please consider starring the project on GitHub or <a href="https://www.paypal.com/seydx" target="_blank" ><b>donating via PayPal</b></a>.
+If you like <a href="https://github.com/mrclmrvn/homebridge-camera-ui-v2" target="_blank" ><b>hombebride-camera-ui</b></a> please consider starring the project on GitHub or <a href="https://www.paypal.com/seydx" target="_blank" ><b>donating via PayPal</b></a>.
 </p>
 
 ---
@@ -635,8 +635,8 @@ If you like <a href="https://github.com/SeydX/homebridge-camera-ui" target="_bla
 # v4.0.5 - 2021-04-30
 
 ## Notable Changes
-- Added `atHomeSwitch` option to config to allow turning on/off **at home** for the interface settings within HomeKit (see [Example Config](https://github.com/SeydX/homebridge-camera-ui/blob/master/misc/example-config.json) for more info)
-- Added `excludeSwitch` option to camera config to allow exclude/include camera for the interface settings within HomeKit (see [Example Config](https://github.com/SeydX/homebridge-camera-ui/blob/master/misc/example-config.json) for more info)
+- Added `atHomeSwitch` option to config to allow turning on/off **at home** for the interface settings within HomeKit (see [Example Config](https://github.com/mrclmrvn/homebridge-camera-ui-v2/blob/master/misc/example-config.json) for more info)
+- Added `excludeSwitch` option to camera config to allow exclude/include camera for the interface settings within HomeKit (see [Example Config](https://github.com/mrclmrvn/homebridge-camera-ui-v2/blob/master/misc/example-config.json) for more info)
 
 ## Other changes
 - Interface:

@@ -126,7 +126,7 @@ The default username is ``master`` and the default password is ``master``. When 
 
 ```
 
-For a full config.json, please look at [Example Config](https://github.com/SeydX/homebridge-camera-ui/blob/master/example-config.json) for more details.
+For a full config.json, please look at [Example Config](https://github.com/mrclmrvn/homebridge-camera-ui-v2/blob/master/example-config.json) for more details.
 
 ## Usage
 
@@ -325,7 +325,7 @@ See [Tested Cameras](https://sunoo.github.io/homebridge-camera-ffmpeg/configs/) 
 
 ## FAQ
 
-Please check our [FAQ](https://github.com/SeydX/homebridge-camera-ui/wiki/FAQ) before you open an issue.
+Please check our [FAQ](https://github.com/mrclmrvn/homebridge-camera-ui-v2/wiki/FAQ) before you open an issue.
 
 ## Contributing
 
@@ -340,12 +340,12 @@ You can contribute to this homebridge plugin in following ways:
 ## Troubleshooting
 If you have any issues with the plugin then you can run this plugin in debug mode, which will provide some additional information. This might be useful for debugging issues. Just open your config ui and set debug to true!
 
-https://github.com/SeydX/homebridge-camera-ui/wiki/Debug
+https://github.com/mrclmrvn/homebridge-camera-ui-v2/wiki/Debug
 
 If you have problems with the interface or found bugs, please post it directly at [camera.ui](https://github.com/seydx/camera.ui)
 
 ## Wiki
-Before you open a new issue, please read carefully the wiki: https://github.com/seydx/homebridge-camera-ui/wiki
+Before you open a new issue, please read carefully the wiki: https://github.com/mrclmrvn/homebridge-camera-ui-v2/wiki
 
 ## License
 

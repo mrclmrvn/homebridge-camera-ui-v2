@@ -3,7 +3,7 @@
   "displayName": "Homebridge Camera UI v2",
   "version": "6.0.1",
   "description": "User Interface for RTSP capable cameras with HSV support.",
-  "author": "SeydX (https://github.com/SeydX/homebridge-camera-ui)",
+  "author": "mrclmrvn (https://github.com/mrclmrvn/homebridge-camera-ui-v2)",
   "scripts": {
     "build": "npm run build --prefix homebridge-ui/ui",
     "lint": "concurrently \"npm run lint:homebridge-ui\" \"npm run lint:plugin\"",
