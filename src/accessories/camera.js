@@ -14,7 +14,7 @@ import FfmpegProcess from '../services/ffmpeg.service.js';
 import RecordingDelegate from '../services/recording.service.js';
 
 import Ping from 'camera.ui/src/common/ping.js';
-import { normalizeFFmpegVersion } from '../../services/config/ffmpeg.utils.js';
+import { normalizeFFmpegVersion, redactFFmpegArguments } from '../../services/config/ffmpeg.utils.js';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 
@@ -295,7 +295,7 @@ export default class CameraDelegate {
       ffmpegArguments.push('-f', 'image2', '-');
 
       this.log.debug(
-        `Snapshot command: ${this.config.options.videoProcessor} ${ffmpegArguments.join(' ')}`,
+        `Snapshot command: ${this.config.options.videoProcessor} ${redactFFmpegArguments(ffmpegArguments).join(' ')}`,
         this.accessory.displayName
       );
 
@@ -378,7 +378,7 @@ export default class CameraDelegate {
       ffmpegArguments.push('-f', 'image2', '-');
 
       this.log.debug(
-        `Resize command: ${this.config.options.videoProcessor} ${ffmpegArguments.join(' ')}`,
+        `Resize command: ${this.config.options.videoProcessor} ${redactFFmpegArguments(ffmpegArguments).join(' ')}`,
         this.accessory.displayName
       );
 

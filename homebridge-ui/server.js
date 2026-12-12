@@ -6,7 +6,7 @@ import fs from 'fs-extra';
 
 import * as cameraUtils from 'camera.ui/src/controller/camera/utils/camera.utils.js';
 import { defaultVideoProcess } from 'camera.ui/src/services/config/config.defaults.js';
-import { normalizeFFmpegVersion } from '../services/config/ffmpeg.utils.js';
+import { normalizeFFmpegVersion, redactFFmpegArguments } from '../services/config/ffmpeg.utils.js';
 
 let streams = {};
 
@@ -139,7 +139,9 @@ class UiServer extends HomebridgePluginUiServer {
       ];
 
       console.log(
-        `${cameraName}: Stream command: ${streams[cameraName].ffmpegPath} ${spawnOptions.toString().replace(/,/g, ' ')}`
+        `${cameraName}: Stream command: ${streams[cameraName].ffmpegPath} ${redactFFmpegArguments(spawnOptions).join(
+          ' '
+        )}`
       );
 
       streams[cameraName].stream = child_process.spawn(streams[cameraName].ffmpegPath, spawnOptions, {
@@ -196,7 +198,7 @@ class UiServer extends HomebridgePluginUiServer {
 
       const arguments_ = ['-analyzeduration', '0', '-probesize', '5000', ...source.split(/\s+/)];
 
-      console.log(`${cameraName}: Probe stream: ${videoProcessor} ${arguments_.join(' ')}`);
+      console.log(`${cameraName}: Probe stream: ${videoProcessor} ${redactFFmpegArguments(arguments_).join(' ')}`);
 
       let cp = child_process.spawn(videoProcessor, arguments_, {
         env: process.env,
