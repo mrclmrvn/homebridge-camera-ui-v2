@@ -3,6 +3,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import test from 'node:test';
 import { fileURLToPath } from 'node:url';
+import { normalizeFFmpegVersion } from '../services/config/ffmpeg.utils.js';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const packageJson = JSON.parse(fs.readFileSync(path.join(root, 'package.json'), 'utf8'));
@@ -37,6 +38,37 @@ test('camera accessories use the supported CameraController API', () => {
 
   assert.match(cameraSource, /new this\.api\.hap\.CameraController\(/);
   assert.doesNotMatch(cameraSource, /configureCameraSource\s*\(/);
+});
+
+test('FFmpeg version normalization supports bundled and git build identifiers', () => {
+  assert.equal(normalizeFFmpegVersion('8.0-homebridge-linux-x86_64'), '8.0');
+  assert.equal(normalizeFFmpegVersion('n8.0.1'), '8.0.1');
+  assert.equal(normalizeFFmpegVersion('N-120000-gabcdef'), '5.0.0');
+  assert.equal(normalizeFFmpegVersion('not-a-version'), 'not-a-version');
+  assert.equal(normalizeFFmpegVersion(undefined), undefined);
+});
+
+test('all FFmpeg argument compatibility checks receive normalized version strings', () => {
+  const callSites = [
+    path.join(root, 'homebridge-ui/server.js'),
+    path.join(root, 'src/accessories/camera.js'),
+    path.join(root, 'src/services/recording.service.js'),
+  ];
+
+  for (const file of callSites) {
+    const source = fs.readFileSync(file, 'utf8');
+
+    assert.match(source, /checkDeprecatedFFmpegArguments\(\s*normalizeFFmpegVersion\(/, path.relative(root, file));
+  }
+});
+
+test('camera.ui FFmpeg probe normalizes its version before startup probing', () => {
+  const platformSource = fs.readFileSync(path.join(root, 'src/platform.js'), 'utf8');
+  const probePatchIndex = platformSource.indexOf('normalizeProbedFFmpegVersion(mediaService.default)');
+  const cameraUiStartIndex = platformSource.indexOf('await this.cameraUi.start()');
+
+  assert.notEqual(probePatchIndex, -1);
+  assert.ok(cameraUiStartIndex > probePatchIndex);
 });
 
 test('plugin source avoids Homebridge APIs removed in v2', () => {

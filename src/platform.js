@@ -13,6 +13,7 @@ import MotionSensor from './accessories/motion.js';
 import InterfaceSwitch from './accessories/switch.js';
 
 import Config from '../services/config/config.service.js';
+import { normalizeFFmpegVersion } from '../services/config/ffmpeg.utils.js';
 import Handler from './services/handler.service.js';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
@@ -25,6 +26,31 @@ const ENV_OPTIONS = {
   moduleVersion: packageJson.version,
   global: true,
   sudo: true,
+};
+
+// camera.ui checks the FFmpeg version while probing and only rewrites -stimeout when the
+// version parses cleanly. Normalize the included binary's version as it is recorded.
+const normalizeProbedFFmpegVersion = (MediaService) => {
+  const probe = MediaService?.prototype?.probe;
+
+  if (typeof probe !== 'function') {
+    return;
+  }
+
+  MediaService.prototype.probe = function (...args) {
+    let ffmpegVersion = normalizeFFmpegVersion(this.codecs.ffmpegVersion);
+
+    Object.defineProperty(this.codecs, 'ffmpegVersion', {
+      configurable: true,
+      enumerable: true,
+      get: () => ffmpegVersion,
+      set: (version) => {
+        ffmpegVersion = normalizeFFmpegVersion(version);
+      },
+    });
+
+    return probe.apply(this, args);
+  };
 };
 
 export class HomebridgeCameraUI {
@@ -96,6 +122,9 @@ export class HomebridgeCameraUI {
   }
 
   async init() {
+    const mediaService = await import('camera.ui/src/controller/camera/services/media.service.js');
+    normalizeProbedFFmpegVersion(mediaService.default);
+
     await this.cameraUi.start();
 
     this.configure();

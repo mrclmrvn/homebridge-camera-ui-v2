@@ -4,6 +4,7 @@
 import * as cameraUtils from 'camera.ui/src/controller/camera/utils/camera.utils.js';
 
 import Logger from '../../services/logger/logger.service.js';
+import { normalizeFFmpegVersion } from '../../services/config/ffmpeg.utils.js';
 
 const MAX_RECORDING_TIME = 3;
 const compatibleAudio = /(aac)/;
@@ -40,7 +41,10 @@ export default class RecordingDelegate {
     let prebufferInput = false;
 
     let ffmpegInput = [...cameraUtils.generateInputSource(videoConfig, hksvSource).split(/\s+/)];
-    ffmpegInput = cameraUtils.checkDeprecatedFFmpegArguments(controller?.media?.codecs?.ffmpegVersion, ffmpegInput);
+    ffmpegInput = cameraUtils.checkDeprecatedFFmpegArguments(
+      normalizeFFmpegVersion(controller?.media?.codecs?.ffmpegVersion),
+      ffmpegInput
+    );
 
     if (this.accessory.context.config.prebuffering && controller?.prebuffer && !hksvSource) {
       if (hksvSource) {

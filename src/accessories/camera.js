@@ -14,6 +14,7 @@ import FfmpegProcess from '../services/ffmpeg.service.js';
 import RecordingDelegate from '../services/recording.service.js';
 
 import Ping from 'camera.ui/src/common/ping.js';
+import { normalizeFFmpegVersion } from '../../services/config/ffmpeg.utils.js';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 
@@ -488,7 +489,10 @@ export default class CameraDelegate {
       const videoConfig = cameraUtils.generateVideoConfig(this.accessory.context.config.videoConfig);
 
       let ffmpegInput = cameraUtils.generateInputSource(videoConfig).split(/\s+/);
-      ffmpegInput = cameraUtils.checkDeprecatedFFmpegArguments(controller?.media?.codecs?.ffmpegVersion, ffmpegInput);
+      ffmpegInput = cameraUtils.checkDeprecatedFFmpegArguments(
+        normalizeFFmpegVersion(controller?.media?.codecs?.ffmpegVersion),
+        ffmpegInput
+      );
 
       if (!(await this.pingCamera())) {
         // camera offline
