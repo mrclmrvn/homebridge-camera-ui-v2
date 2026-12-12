@@ -18,11 +18,9 @@ import { normalizeFFmpegVersion } from '../../services/config/ffmpeg.utils.js';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 
-//const maxstreamsImage = path.resolve(__dirname, '..', 'thumbs', 'maxstreams_cameraui.png');
 const offlineImage = path.resolve(__dirname, '..', 'thumbs', 'offline_cameraui.png');
 const privacyImage = path.resolve(__dirname, '..', 'thumbs', 'privacy_cameraui.png');
 
-//const maxstreamsImageInBytes = fs.readFileSync(maxstreamsImage);
 const offlineImageInBytes = fs.readFileSync(offlineImage);
 const privacyImageInBytes = fs.readFileSync(privacyImage);
 
@@ -523,16 +521,6 @@ export default class CameraDelegate {
         }
       }
 
-      /*if (!prebufferInput) {
-        const allowStream = controller ? controller.session.requestSession() : true;
-
-        if (!allowStream) {
-          // maxStream reached
-          ffmpegInput = ['-re', '-loop', '1', '-i', maxstreamsImage];
-          inputChanged = true;
-        }
-      }*/
-
       let audioSourceFound = controller ? controller.media.codecs.audio.length : videoConfig.audio;
 
       if (!audioSourceFound) {
@@ -827,9 +815,6 @@ export default class CameraDelegate {
       }
 
       this.ongoingSessions.delete(sessionId);
-
-      //const controller = this.cameraUi.cameraController.get(this.accessory.displayName);
-      //controller?.session.closeSession();
 
       this.log.info('Stopped video stream.', this.accessory.displayName);
     }
