@@ -1,8 +1,5 @@
-> [!IMPORTANT]
-> camera.ui 2 is out as its own app for desktop, phone and TV, no Homebridge needed: https://cameraui.com
-
 <p align="center">
-    <img src="https://github.com/SeydX/homebridge-camera-ui/blob/master/images/logo_hb.png" width="280">
+    <img src="https://raw.githubusercontent.com/homebridge/branding/master/logos/homebridge-color-round-stylized.png" width="280">
 </p>
 
 # @mrclmrvn/homebridge-camera-ui-v2
