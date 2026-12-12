@@ -5,17 +5,17 @@
     <img src="https://github.com/SeydX/homebridge-camera-ui/blob/master/images/logo_hb.png" width="280">
 </p>
 
-# homebridge-camera-ui
+# @mrclmrvn/homebridge-camera-ui-v2
 
-[![npm](https://img.shields.io/npm/v/homebridge-camera-ui.svg?style=flat-square)](https://www.npmjs.com/package/homebridge-camera-ui)
-[![npm](https://img.shields.io/npm/v/homebridge-camera-ui/beta.svg?style=flat-square)](https://www.npmjs.com/package/homebridge-camera-ui)
-[![npm](https://img.shields.io/npm/dt/homebridge-camera-ui.svg?style=flat-square)](https://www.npmjs.com/package/homebridge-camera-ui)
-[![GitHub last commit](https://img.shields.io/github/last-commit/SeydX/homebridge-camera-ui.svg?style=flat-square)](https://github.com/SeydX/homebridge-camera-ui)
-[![verified-by-homebridge](https://badgen.net/badge/homebridge/verified/purple)](https://github.com/homebridge/homebridge/wiki/Verified-Plugins)
+Forked from [SeydX/homebridge-camera-ui](https://github.com/SeydX/homebridge-camera-ui) and updated for Homebridge v2.
+
+[![npm](https://img.shields.io/npm/v/%40mrclmrvn%2Fhomebridge-camera-ui-v2.svg?style=flat-square)](https://www.npmjs.com/package/@mrclmrvn/homebridge-camera-ui-v2)
+[![npm](https://img.shields.io/npm/dt/%40mrclmrvn%2Fhomebridge-camera-ui-v2.svg?style=flat-square)](https://www.npmjs.com/package/@mrclmrvn/homebridge-camera-ui-v2)
+[![GitHub last commit](https://img.shields.io/github/last-commit/mrclmrvn/homebridge-camera-ui-v2.svg?style=flat-square)](https://github.com/mrclmrvn/homebridge-camera-ui-v2)
 [![Discord](https://img.shields.io/discord/432663330281226270?color=728ED5&logo=discord&label=discord)](https://discord.gg/wFQYHSeXRt)
 [![Donate](https://img.shields.io/badge/Donate-PayPal-blue.svg?style=flat-square&maxAge=2592000)](https://www.paypal.com/cgi-bin/webscr?cmd=_s-xclick&hosted_button_id=NP4T3KASWQLD8)
 
-**homebridge-camera-ui** allows you to expose cameras from [camera.ui](https://github.com/seydx/camera.ui) to HomeKit via Homebridge. camera.ui does not need to be installed separately. It is installed right away with homebridge-camera-ui
+**@mrclmrvn/homebridge-camera-ui-v2** allows you to expose cameras from [camera.ui](https://github.com/seydx/camera.ui) to HomeKit via Homebridge. camera.ui does not need to be installed separately. It is installed right away with the plugin.
 
 **camera.ui** is a NVR like PWA to control your RTSP capable cameras with:
 
@@ -43,12 +43,12 @@ and much more...
 ## Installation
 
 ```
-sudo npm install -g homebridge-camera-ui@latest
+sudo npm install -g ./mrclmrvn-homebridge-camera-ui-v2-6.0.1.tgz
 ```
 
 ## Documentation
 
-- [homebridge-camera-ui](#homebridge-camera-ui)
+- [@mrclmrvn/homebridge-camera-ui-v2](#mrclmrvnhomebridge-camera-ui-v2)
   - [Installation](#installation)
   - [Documentation](#documentation)
   - [Configuration](#configuration)

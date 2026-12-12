@@ -22,8 +22,20 @@ function sourceFiles(directory) {
 }
 
 test('package metadata declares the Homebridge and Node.js compatibility range', () => {
+  assert.equal(packageJson.name, '@mrclmrvn/homebridge-camera-ui-v2');
+  assert.equal(packageJson.version, '6.0.1');
   assert.equal(packageJson.engines.homebridge, '^1.6.0 || ^2.0.0');
   assert.equal(packageJson.engines.node, '^22.12.0 || ^24 || ^26');
+  assert.equal(packageLock.name, packageJson.name);
+  assert.equal(packageLock.version, packageJson.version);
+});
+
+test('Homebridge registration uses the package identifier', () => {
+  const indexSource = fs.readFileSync(path.join(root, 'index.js'), 'utf8');
+  const platformSource = fs.readFileSync(path.join(root, 'src/platform.js'), 'utf8');
+
+  assert.match(indexSource, new RegExp(`registerPlatform\\('${packageJson.name}'`));
+  assert.match(platformSource, new RegExp(`const PLUGIN_NAME = '${packageJson.name}'`));
 });
 
 test('plugin UI utilities dependency and lockfile agree on the Homebridge v2 release', () => {

@@ -3,7 +3,7 @@
   "pluginType": "platform",
   "singular": true,
   "customUi": true,
-  "footerDisplay": "For documentation please see [GitHub repository](https://github.com/SeydX/homebridge-camera-ui)",
+  "footerDisplay": "For documentation please see [GitHub repository](https://github.com/mrclmrvn/homebridge-camera-ui-v2)",
   "schema": {
     "name": {
       "title": "Name",

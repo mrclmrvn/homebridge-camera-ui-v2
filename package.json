@@ -1,6 +1,7 @@
 {
-  "name": "homebridge-camera-ui",
-  "version": "5.0.27",
+  "name": "@mrclmrvn/homebridge-camera-ui-v2",
+  "displayName": "Homebridge Camera UI v2",
+  "version": "6.0.1",
   "description": "User Interface for RTSP capable cameras with HSV support.",
   "author": "SeydX (https://github.com/SeydX/homebridge-camera-ui)",
   "scripts": {
@@ -33,7 +34,7 @@
     "prettier": "^2.6.2"
   },
   "bugs": {
-    "url": "https://github.com/SeydX/homebridge-camera-ui/issues"
+    "url": "https://github.com/mrclmrvn/homebridge-camera-ui-v2/issues"
   },
   "engines": {
     "node": "^22.12.0 || ^24 || ^26",
@@ -53,7 +54,7 @@
       "url": "https://github.com/sponsors/SeydX"
     }
   ],
-  "homepage": "https://github.com/SeydX/homebridge-camera-ui#readme",
+  "homepage": "https://github.com/mrclmrvn/homebridge-camera-ui-v2#readme",
   "keywords": [
     "camera",
     "homebridge-plugin",
@@ -72,7 +73,7 @@
   "license": "MIT",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/SeydX/homebridge-camera-ui.git"
+    "url": "git+https://github.com/mrclmrvn/homebridge-camera-ui-v2.git"
   },
   "type": "module"
 }

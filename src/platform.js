@@ -19,10 +19,10 @@ import Handler from './services/handler.service.js';
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const packageJson = fs.readJsonSync(path.resolve(__dirname, '../package.json'));
 
-const PLUGIN_NAME = 'homebridge-camera-ui';
+const PLUGIN_NAME = '@mrclmrvn/homebridge-camera-ui-v2';
 const PLATFORM_NAME = 'CameraUI';
 const ENV_OPTIONS = {
-  moduleName: 'homebridge-camera-ui',
+  moduleName: '@mrclmrvn/homebridge-camera-ui-v2',
   moduleVersion: packageJson.version,
   global: true,
   sudo: true,
