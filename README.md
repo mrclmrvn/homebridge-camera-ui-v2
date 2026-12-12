@@ -40,7 +40,7 @@ and much more...
 ## Installation
 
 ```
-sudo npm install -g ./mrclmrvn-homebridge-camera-ui-v2-6.0.1.tgz
+sudo npm install -g @mrclmrvn/homebridge-camera-ui-v2@latest
 ```
 
 ## Documentation
