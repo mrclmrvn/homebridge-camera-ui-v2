@@ -42,7 +42,7 @@ class UiServer extends HomebridgePluginUiServer {
     if (Array.isArray(config.platforms)) {
       const cameraUI = config.platforms.find((plugin) => plugin && plugin.platform === 'CameraUI');
 
-      if (cameraUI) {
+      if (cameraUI && !cameraUI.disableCameraUi) {
         const isHttps = Boolean(cameraUI.ssl && cameraUI.ssl.active && cameraUI.ssl.key && cameraUI.ssl.cert);
 
         return {

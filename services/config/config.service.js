@@ -9,7 +9,9 @@ export default class Config {
   constructor(config = {}) {
     this.log = Logger.log;
 
+    const disableCameraUi = Boolean(config.disableCameraUi);
     config = new ConfigSetup(config);
+    config.disableCameraUi = disableCameraUi;
     config.cameras = config.cameras
       .map((camera) => {
         if (!camera.name) {

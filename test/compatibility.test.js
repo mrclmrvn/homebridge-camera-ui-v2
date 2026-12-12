@@ -3,6 +3,9 @@ import fs from 'node:fs';
 import path from 'node:path';
 import test from 'node:test';
 import { fileURLToPath } from 'node:url';
+import Config from '../services/config/config.service.js';
+import Logger from '../services/logger/logger.service.js';
+import Handler from '../src/services/handler.service.js';
 import { normalizeFFmpegVersion } from '../services/config/ffmpeg.utils.js';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
@@ -36,6 +39,71 @@ test('Homebridge registration uses the package identifier', () => {
 
   assert.match(indexSource, new RegExp(`registerPlatform\\('${packageJson.name}'`));
   assert.match(platformSource, new RegExp(`const PLUGIN_NAME = '${packageJson.name}'`));
+});
+
+test('HomeKit-only mode survives config normalization', () => {
+  assert.equal(new Config({ disableCameraUi: true }).disableCameraUi, true);
+  assert.equal(new Config({ disableCameraUi: false }).disableCameraUi, false);
+});
+
+test('motion events work without a camera.ui instance', async () => {
+  const previousLog = Logger.log;
+  Logger.log = {
+    info() {},
+    warn() {},
+    error() {},
+    debug() {},
+  };
+
+  const motionDetected = { value: false };
+  const accessory = {
+    displayName: 'Test Camera',
+    UUID: 'test-camera',
+    context: {
+      config: {
+        hsv: false,
+        motionTimeout: 0,
+        useInterfaceTimer: false,
+      },
+    },
+    getService() {
+      return {
+        getCharacteristic() {
+          return motionDetected;
+        },
+        updateCharacteristic(_characteristic, value) {
+          motionDetected.value = value;
+        },
+      };
+    },
+    getServiceById() {
+      return null;
+    },
+  };
+
+  try {
+    const handler = new Handler(
+      {
+        Service: {
+          MotionSensor: 'MotionSensor',
+          Switch: 'Switch',
+          Doorbell: 'Doorbell',
+        },
+        Characteristic: {
+          MotionDetected: 'MotionDetected',
+          On: 'On',
+        },
+      },
+      null
+    );
+    handler.finishLoading([accessory]);
+
+    await handler.handle('motion', accessory.displayName, true, true);
+
+    assert.equal(motionDetected.value, true);
+  } finally {
+    Logger.log = previousLog;
+  }
 });
 
 test('plugin UI utilities dependency and lockfile agree on the Homebridge v2 release', () => {

@@ -1,6 +1,7 @@
 'use-strict';
 
 import CameraUI from 'camera.ui';
+import LoggerService from 'camera.ui/src/services/logger/logger.service.js';
 import fs from 'fs-extra';
 import path from 'path';
 import { fileURLToPath } from 'url';
@@ -70,7 +71,24 @@ export class HomebridgeCameraUI {
     this.config = new Config(config);
     this.cameraUiPath = `${this.api.user.storagePath()}/camera.ui`;
 
-    this.cameraUi = new CameraUI(this.config, this.cameraUiPath, Logger, ENV_OPTIONS);
+    this.cameraUi = this.config.disableCameraUi
+      ? null
+      : new CameraUI(this.config, this.cameraUiPath, Logger, ENV_OPTIONS);
+
+    if (this.config.disableCameraUi) {
+      LoggerService.log = Logger.log;
+      this.log.info('camera.ui is disabled; only HomeKit camera services are available.');
+
+      const activeServers = ['mqtt', 'http', 'smtp', 'ftp'].filter((server) => this.config[server]?.active);
+      if (activeServers.length > 0) {
+        this.log.warn(`The ${activeServers.join(', ').toUpperCase()} motion server(s) require camera.ui.`);
+      }
+
+      if (this.config.atHomeSwitch) {
+        this.log.warn('The At Home switch requires camera.ui and will not be available.');
+      }
+    }
+
     this.handler = new Handler(this.api.hap, this.cameraUi);
 
     for (const camera of this.config.cameras) {
@@ -86,12 +104,31 @@ export class HomebridgeCameraUI {
           'Homebridge'
         );
       } else {
+        if (!this.cameraUi) {
+          const unavailableFeatures = [
+            camera.videoanalysis?.active && 'video analysis',
+            camera.prebuffering && 'prebuffering',
+            camera.excludeSwitch && 'exclude switch',
+            camera.privacySwitch && 'privacy switch',
+          ].filter(Boolean);
+
+          if (unavailableFeatures.length > 0) {
+            this.log.warn(
+              `These features require camera.ui and will not be available: ${unavailableFeatures.join(', ')}.`,
+              device.name
+            );
+          }
+
+          device.excludeSwitch = false;
+          device.privacySwitch = false;
+        }
+
         device.subtype = 'camera';
         this.devices.set(uuid, device);
       }
     }
 
-    if (this.config.atHomeSwitch) {
+    if (this.config.atHomeSwitch && this.cameraUi) {
       const name = 'At Home Switch';
       const uuid = this.api.hap.uuid.generate(name);
 
@@ -112,23 +149,25 @@ export class HomebridgeCameraUI {
     }
 
     this.api.on('didFinishLaunching', this.init.bind(this));
-    this.api.on('shutdown', () => this.cameraUi.close());
+    this.api.on('shutdown', () => this.cameraUi?.close());
 
-    this.cameraUi.on('config', this.changeConfig.bind(this));
-    this.cameraUi.on('addCamera', this.addCamera.bind(this));
-    this.cameraUi.on('removeCamera', this.removeCamera.bind(this));
-    this.cameraUi.on('removeCameras', this.removeCameras.bind(this));
-    this.cameraUi.on('restart', this.restartProcess.bind(this));
+    this.cameraUi?.on('config', this.changeConfig.bind(this));
+    this.cameraUi?.on('addCamera', this.addCamera.bind(this));
+    this.cameraUi?.on('removeCamera', this.removeCamera.bind(this));
+    this.cameraUi?.on('removeCameras', this.removeCameras.bind(this));
+    this.cameraUi?.on('restart', this.restartProcess.bind(this));
   }
 
   async init() {
-    const mediaService = await import('camera.ui/src/controller/camera/services/media.service.js');
-    normalizeProbedFFmpegVersion(mediaService.default);
+    if (this.cameraUi) {
+      const mediaService = await import('camera.ui/src/controller/camera/services/media.service.js');
+      normalizeProbedFFmpegVersion(mediaService.default);
 
-    await this.cameraUi.start();
+      await this.cameraUi.start();
+    }
 
     this.configure();
-    this.handler.finishLoading(this.accessories, this.cameraUi);
+    this.handler.finishLoading(this.accessories);
   }
 
   configure() {

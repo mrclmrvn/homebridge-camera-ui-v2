@@ -49,6 +49,7 @@ sudo npm install -g ./mrclmrvn-homebridge-camera-ui-v2-6.0.1.tgz
   - [Installation](#installation)
   - [Documentation](#documentation)
   - [Configuration](#configuration)
+    - [HomeKit-only mode](#homekit-only-mode)
   - [Defaults](#defaults)
   - [Example Config (minimal)](#example-config-minimal)
   - [Usage](#usage)
@@ -87,6 +88,18 @@ sudo npm install -g ./mrclmrvn-homebridge-camera-ui-v2-6.0.1.tgz
 camera.ui installs itself in the homebridge directory under `/var/lib/homebridge/camera.ui/`
 
 The database, recordings and a copy of the camera.ui config.json are stored locally in this folder and are never accessible to others. The settings can be changed directly via the interface or over homebridge-config-ui-x
+
+### HomeKit-only mode
+
+Set `disableCameraUi` to `true` in the platform configuration to expose cameras to HomeKit without starting the camera.ui interface. HomeKit live streaming and HSV remain available when configured. The web interface, camera.ui motion analysis, prebuffering, notifications, MQTT/HTTP/SMTP/FTP motion servers, and At Home/Exclude/Privacy switches require camera.ui and will be unavailable. Without camera.ui motion analysis, this plugin does not provide automatic motion events.
+
+```json
+{
+  "platform": "CameraUI",
+  "disableCameraUi": true,
+  "cameras": []
+}
+```
 
 ## Defaults
 
