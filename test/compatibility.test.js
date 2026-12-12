@@ -57,7 +57,7 @@ test('FFmpeg version normalization supports bundled and git build identifiers', 
   assert.equal(normalizeFFmpegVersion('n8.0.1'), '8.0.1');
   assert.equal(normalizeFFmpegVersion('N-120000-gabcdef'), '5.0.0');
   assert.equal(normalizeFFmpegVersion('not-a-version'), 'not-a-version');
-  assert.equal(normalizeFFmpegVersion(undefined), undefined);
+  assert.equal(typeof normalizeFFmpegVersion(), 'undefined');
 });
 
 test('all FFmpeg argument compatibility checks receive normalized version strings', () => {

@@ -37,7 +37,7 @@ const normalizeProbedFFmpegVersion = (MediaService) => {
     return;
   }
 
-  MediaService.prototype.probe = function (...args) {
+  MediaService.prototype.probe = function (...arguments_) {
     let ffmpegVersion = normalizeFFmpegVersion(this.codecs.ffmpegVersion);
 
     Object.defineProperty(this.codecs, 'ffmpegVersion', {
@@ -49,7 +49,7 @@ const normalizeProbedFFmpegVersion = (MediaService) => {
       },
     });
 
-    return probe.apply(this, args);
+    return probe.apply(this, arguments_);
   };
 };
 

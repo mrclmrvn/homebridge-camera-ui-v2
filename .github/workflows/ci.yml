@@ -1,0 +1,52 @@
+name: CI
+
+on:
+  push:
+    branches:
+      - master
+  pull_request:
+    branches:
+      - master
+
+jobs:
+  test:
+    name: Node.js ${{ matrix.node-version }}
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        node-version:
+          - 22
+          - 24
+          - 26
+
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: ${{ matrix.node-version }}
+          cache: npm
+          cache-dependency-path: |
+            package-lock.json
+            homebridge-ui/ui/package-lock.json
+
+      - name: Install plugin dependencies
+        run: npm ci
+
+      - name: Install UI dependencies
+        run: npm ci --prefix homebridge-ui/ui
+
+      - name: Run tests
+        run: npm test
+
+      - name: Lint plugin
+        run: npx eslint .
+
+      - name: Lint UI
+        run: npm run lint --prefix homebridge-ui/ui -- --no-fix
+
+      - name: Build UI
+        run: npm run build
