@@ -8,12 +8,13 @@
     "lint": "concurrently \"npm run lint:homebridge-ui\" \"npm run lint:plugin\"",
     "lint:homebridge-ui": "npm run lint --prefix homebridge-ui/ui",
     "lint:plugin": "eslint --fix .",
+    "test": "node --test",
     "watch": "npm run serve --prefix homebridge-ui/ui",
     "prepublishOnly": "npm i --package-lock-only && npm run lint && npm run build"
   },
   "main": "index.js",
   "dependencies": {
-    "@homebridge/plugin-ui-utils": "^0.0.19",
+    "@homebridge/plugin-ui-utils": "^2.3.1",
     "camera.ui": "^1.1.17",
     "ffmpeg-for-homebridge": "0.0.9",
     "fs-extra": "10.1.0",
@@ -35,8 +36,8 @@
     "url": "https://github.com/SeydX/homebridge-camera-ui/issues"
   },
   "engines": {
-    "node": ">=14.18.2",
-    "homebridge": "^1.4.0"
+    "node": "^22.12.0 || ^24 || ^26",
+    "homebridge": "^1.6.0 || ^2.0.0"
   },
   "funding": [
     {

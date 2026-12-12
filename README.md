@@ -182,7 +182,7 @@ On the settings page you can make ALL settings regarding your config.json and da
 
 ## HomeKit Secure Video (HSV)
 
-> HSV requires a Homebridge version of at least 1.4.0-beta.4 or higher. Otherwise HSV will not be enabled.
+> HSV requires Homebridge 1.6.0 or later.
 
 When the plugin is used with HSV, all recordings from HomeKit Secure Video are automatically transferred to camera.ui as well and stored for them. All camera.ui features like WebPush, Telegram notifications etc. will still work with HSV.
 
@@ -286,8 +286,8 @@ This plugin has been verified to work with the following apps/systems:
 - macOS Catalina 10.15
 - Apple Home
 - All 3rd party apps like Elgato Eve etc
-- Homebridge >= v1.1.6
-- Node >= 14
+- Homebridge >= v1.6.0 (including Homebridge v2)
+- Node.js 22.12 or later on the 22.x line, or 24.x or 26.x
 
 ### What you need for HomeKit Secure Video
 
