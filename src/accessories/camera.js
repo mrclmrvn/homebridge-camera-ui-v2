@@ -14,6 +14,7 @@ import FfmpegProcess from '../services/ffmpeg.service.js';
 import RecordingDelegate from '../services/recording.service.js';
 
 import Ping from 'camera.ui/src/common/ping.js';
+import { normalizeFFmpegVersion } from '../../services/config/ffmpeg.utils.js';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 
@@ -277,7 +278,7 @@ export default class CameraDelegate {
 
       let input = this.accessory.context.config.videoConfig.stillImageSource.split(/\s+/);
       const startTime = Date.now();
-      const controller = this.cameraUi.cameraController.get(this.accessory.displayName);
+      const controller = this.cameraUi?.cameraController.get(this.accessory.displayName);
 
       if (this.accessory.context.config.prebuffering && controller?.prebuffer) {
         try {
@@ -478,7 +479,7 @@ export default class CameraDelegate {
   }
 
   async startStream(request, callback) {
-    const controller = this.cameraUi.cameraController.get(this.accessory.displayName);
+    const controller = this.cameraUi?.cameraController.get(this.accessory.displayName);
     const sessionInfo = this.pendingSessions.get(request.sessionID);
 
     if (sessionInfo) {
@@ -488,7 +489,10 @@ export default class CameraDelegate {
       const videoConfig = cameraUtils.generateVideoConfig(this.accessory.context.config.videoConfig);
 
       let ffmpegInput = cameraUtils.generateInputSource(videoConfig).split(/\s+/);
-      ffmpegInput = cameraUtils.checkDeprecatedFFmpegArguments(controller?.media?.codecs?.ffmpegVersion, ffmpegInput);
+      ffmpegInput = cameraUtils.checkDeprecatedFFmpegArguments(
+        normalizeFFmpegVersion(controller?.media?.codecs?.ffmpegVersion),
+        ffmpegInput
+      );
 
       if (!(await this.pingCamera())) {
         // camera offline
@@ -529,7 +533,7 @@ export default class CameraDelegate {
         }
       }*/
 
-      let audioSourceFound = controller?.media.codecs.audio.length;
+      let audioSourceFound = controller ? controller.media.codecs.audio.length : videoConfig.audio;
 
       if (!audioSourceFound) {
         if (videoConfig.audio) {

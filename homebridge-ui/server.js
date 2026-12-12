@@ -6,6 +6,7 @@ import fs from 'fs-extra';
 
 import * as cameraUtils from 'camera.ui/src/controller/camera/utils/camera.utils.js';
 import { defaultVideoProcess } from 'camera.ui/src/services/config/config.defaults.js';
+import { normalizeFFmpegVersion } from '../services/config/ffmpeg.utils.js';
 
 let streams = {};
 
@@ -41,7 +42,7 @@ class UiServer extends HomebridgePluginUiServer {
     if (Array.isArray(config.platforms)) {
       const cameraUI = config.platforms.find((plugin) => plugin && plugin.platform === 'CameraUI');
 
-      if (cameraUI) {
+      if (cameraUI && !cameraUI.disableCameraUi) {
         const isHttps = Boolean(cameraUI.ssl && cameraUI.ssl.active && cameraUI.ssl.key && cameraUI.ssl.cert);
 
         return {
@@ -76,7 +77,10 @@ class UiServer extends HomebridgePluginUiServer {
           await this.probe(camera.name, videoProcessor, camera.videoConfig.source);
 
           let source = cameraUtils.generateInputSource(videoConfig);
-          source = cameraUtils.checkDeprecatedFFmpegArguments(this.codecs.ffmpegVersion, source);
+          source = cameraUtils.checkDeprecatedFFmpegArguments(
+            normalizeFFmpegVersion(this.codecs.ffmpegVersion),
+            source
+          );
 
           const options = {
             name: camera.name,
@@ -205,7 +209,7 @@ class UiServer extends HomebridgePluginUiServer {
 
       stderr.on('line', (line) => {
         if (lines === 0) {
-          this.codecs.ffmpegVersion = line.split(' ')[2];
+          this.codecs.ffmpegVersion = normalizeFFmpegVersion(line.split(' ')[2]);
         }
 
         const bitrateLine = line.includes('start: ') && line.includes('bitrate: ') ? line.split('bitrate: ')[1] : false;

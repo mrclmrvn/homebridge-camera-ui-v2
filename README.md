@@ -1,21 +1,18 @@
-> [!IMPORTANT]
-> camera.ui 2 is out as its own app for desktop, phone and TV, no Homebridge needed: https://cameraui.com
-
 <p align="center">
-    <img src="https://github.com/SeydX/homebridge-camera-ui/blob/master/images/logo_hb.png" width="280">
+    <img src="https://raw.githubusercontent.com/homebridge/branding/master/logos/homebridge-color-round-stylized.png" width="280">
 </p>
 
-# homebridge-camera-ui
+# @mrclmrvn/homebridge-camera-ui-v2
 
-[![npm](https://img.shields.io/npm/v/homebridge-camera-ui.svg?style=flat-square)](https://www.npmjs.com/package/homebridge-camera-ui)
-[![npm](https://img.shields.io/npm/v/homebridge-camera-ui/beta.svg?style=flat-square)](https://www.npmjs.com/package/homebridge-camera-ui)
-[![npm](https://img.shields.io/npm/dt/homebridge-camera-ui.svg?style=flat-square)](https://www.npmjs.com/package/homebridge-camera-ui)
-[![GitHub last commit](https://img.shields.io/github/last-commit/SeydX/homebridge-camera-ui.svg?style=flat-square)](https://github.com/SeydX/homebridge-camera-ui)
-[![verified-by-homebridge](https://badgen.net/badge/homebridge/verified/purple)](https://github.com/homebridge/homebridge/wiki/Verified-Plugins)
+Forked from [SeydX/homebridge-camera-ui](https://github.com/SeydX/homebridge-camera-ui) and updated for Homebridge v2.
+
+[![npm](https://img.shields.io/npm/v/%40mrclmrvn%2Fhomebridge-camera-ui-v2.svg?style=flat-square)](https://www.npmjs.com/package/@mrclmrvn/homebridge-camera-ui-v2)
+[![npm](https://img.shields.io/npm/dt/%40mrclmrvn%2Fhomebridge-camera-ui-v2.svg?style=flat-square)](https://www.npmjs.com/package/@mrclmrvn/homebridge-camera-ui-v2)
+[![GitHub last commit](https://img.shields.io/github/last-commit/mrclmrvn/homebridge-camera-ui-v2.svg?style=flat-square)](https://github.com/mrclmrvn/homebridge-camera-ui-v2)
 [![Discord](https://img.shields.io/discord/432663330281226270?color=728ED5&logo=discord&label=discord)](https://discord.gg/wFQYHSeXRt)
 [![Donate](https://img.shields.io/badge/Donate-PayPal-blue.svg?style=flat-square&maxAge=2592000)](https://www.paypal.com/cgi-bin/webscr?cmd=_s-xclick&hosted_button_id=NP4T3KASWQLD8)
 
-**homebridge-camera-ui** allows you to expose cameras from [camera.ui](https://github.com/seydx/camera.ui) to HomeKit via Homebridge. camera.ui does not need to be installed separately. It is installed right away with homebridge-camera-ui
+**@mrclmrvn/homebridge-camera-ui-v2** allows you to expose cameras from [camera.ui](https://github.com/seydx/camera.ui) to HomeKit via Homebridge. camera.ui does not need to be installed separately. It is installed right away with the plugin.
 
 **camera.ui** is a NVR like PWA to control your RTSP capable cameras with:
 
@@ -43,15 +40,16 @@ and much more...
 ## Installation
 
 ```
-sudo npm install -g homebridge-camera-ui@latest
+sudo npm install -g @mrclmrvn/homebridge-camera-ui-v2@latest
 ```
 
 ## Documentation
 
-- [homebridge-camera-ui](#homebridge-camera-ui)
+- [@mrclmrvn/homebridge-camera-ui-v2](#mrclmrvnhomebridge-camera-ui-v2)
   - [Installation](#installation)
   - [Documentation](#documentation)
   - [Configuration](#configuration)
+    - [HomeKit-only mode](#homekit-only-mode)
   - [Defaults](#defaults)
   - [Example Config (minimal)](#example-config-minimal)
   - [Usage](#usage)
@@ -90,6 +88,18 @@ sudo npm install -g homebridge-camera-ui@latest
 camera.ui installs itself in the homebridge directory under `/var/lib/homebridge/camera.ui/`
 
 The database, recordings and a copy of the camera.ui config.json are stored locally in this folder and are never accessible to others. The settings can be changed directly via the interface or over homebridge-config-ui-x
+
+### HomeKit-only mode
+
+Set `disableCameraUi` to `true` in the platform configuration to expose cameras to HomeKit without starting the camera.ui interface. HomeKit live streaming and HSV remain available when configured. The web interface, camera.ui motion analysis, prebuffering, notifications, MQTT/HTTP/SMTP/FTP motion servers, and At Home/Exclude/Privacy switches require camera.ui and will be unavailable. Without camera.ui motion analysis, this plugin does not provide automatic motion events.
+
+```json
+{
+  "platform": "CameraUI",
+  "disableCameraUi": true,
+  "cameras": []
+}
+```
 
 ## Defaults
 
@@ -182,7 +192,7 @@ On the settings page you can make ALL settings regarding your config.json and da
 
 ## HomeKit Secure Video (HSV)
 
-> HSV requires a Homebridge version of at least 1.4.0-beta.4 or higher. Otherwise HSV will not be enabled.
+> HSV requires Homebridge 1.6.0 or later.
 
 When the plugin is used with HSV, all recordings from HomeKit Secure Video are automatically transferred to camera.ui as well and stored for them. All camera.ui features like WebPush, Telegram notifications etc. will still work with HSV.
 
@@ -286,8 +296,8 @@ This plugin has been verified to work with the following apps/systems:
 - macOS Catalina 10.15
 - Apple Home
 - All 3rd party apps like Elgato Eve etc
-- Homebridge >= v1.1.6
-- Node >= 14
+- Homebridge >= v1.6.0 (including Homebridge v2)
+- Node.js 22.12 or later on the 22.x line, or 24.x or 26.x
 
 ### What you need for HomeKit Secure Video
 

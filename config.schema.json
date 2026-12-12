@@ -3,7 +3,7 @@
   "pluginType": "platform",
   "singular": true,
   "customUi": true,
-  "footerDisplay": "For documentation please see [GitHub repository](https://github.com/SeydX/homebridge-camera-ui)",
+  "footerDisplay": "For documentation please see [GitHub repository](https://github.com/mrclmrvn/homebridge-camera-ui-v2)",
   "schema": {
     "name": {
       "title": "Name",
@@ -15,6 +15,11 @@
       "type": "integer",
       "description": "User Interface port",
       "default": 8081
+    },
+    "disableCameraUi": {
+      "title": "Disable camera.ui",
+      "type": "boolean",
+      "description": "Expose cameras to HomeKit without starting the camera.ui interface. Features that depend on camera.ui, including video analysis, prebuffering, notifications, motion servers, and privacy/exclude/at-home switches, will be unavailable."
     },
     "atHomeSwitch": {
       "title": "At Home Switch",
@@ -381,8 +386,7 @@
                 "title": "Video Source",
                 "type": "string",
                 "placeholder": "-i rtsp://username:password@example.com:554",
-                "required": true,
-                "description": "Here you can set a custom video source for HKSV recordings only."
+                "description": "Here you can set a custom video source for HKSV recordings only. If not set, the video source of the camera is used."
               },
               "maxWidth": {
                 "title": "Maximum Width",
@@ -715,6 +719,7 @@
       "expanded": false,
       "orderable": false,
       "items": [
+        "disableCameraUi",
         "port",
         "logLevel",
         "atHomeSwitch",

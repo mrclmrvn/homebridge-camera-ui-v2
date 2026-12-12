@@ -4,6 +4,7 @@
 import * as cameraUtils from 'camera.ui/src/controller/camera/utils/camera.utils.js';
 
 import Logger from '../../services/logger/logger.service.js';
+import { normalizeFFmpegVersion } from '../../services/config/ffmpeg.utils.js';
 
 const MAX_RECORDING_TIME = 3;
 const compatibleAudio = /(aac)/;
@@ -35,12 +36,15 @@ export default class RecordingDelegate {
 
     const hksvSource = this.accessory.context.config.hksvConfig?.source;
     const videoConfig = cameraUtils.generateVideoConfig(this.accessory.context.config.videoConfig);
-    const controller = this.cameraUi.cameraController.get(this.accessory.displayName);
+    const controller = this.cameraUi?.cameraController.get(this.accessory.displayName);
 
     let prebufferInput = false;
 
     let ffmpegInput = [...cameraUtils.generateInputSource(videoConfig, hksvSource).split(/\s+/)];
-    ffmpegInput = cameraUtils.checkDeprecatedFFmpegArguments(controller?.media?.codecs?.ffmpegVersion, ffmpegInput);
+    ffmpegInput = cameraUtils.checkDeprecatedFFmpegArguments(
+      normalizeFFmpegVersion(controller?.media?.codecs?.ffmpegVersion),
+      ffmpegInput
+    );
 
     if (this.accessory.context.config.prebuffering && controller?.prebuffer && !hksvSource) {
       if (hksvSource) {
@@ -80,8 +84,8 @@ export default class RecordingDelegate {
     let vcodec = this.accessory.context.config.hksvConfig?.vcodec || videoConfig.vcodec;
 
     let audioEnabled = this.accessory.context.config.hksvConfig?.audio || videoConfig.audio;
-    let audioSourceFound = controller?.media.codecs.audio.length;
-    let probeAudio = controller?.media.codecs.audio;
+    let audioSourceFound = controller ? controller.media.codecs.audio.length : true;
+    let probeAudio = controller?.media.codecs.audio || [];
     let incompatibleAudio = audioSourceFound && !probeAudio.some((codec) => compatibleAudio.test(codec));
     //let probeTimedOut = controller?.media.codecs.timedout;
 
@@ -271,7 +275,9 @@ export default class RecordingDelegate {
         if (type === 'moov' || type === 'mdat') {
           const fragment = Buffer.concat(pending);
 
-          filebuffer = Buffer.concat([filebuffer, Buffer.concat(pending)]);
+          if (this.cameraUi) {
+            filebuffer = Buffer.concat([filebuffer, fragment]);
+          }
           pending = [];
 
           yield {
@@ -301,7 +307,7 @@ export default class RecordingDelegate {
           this.accessory.displayName,
           'Homebridge'
         );
-      } else if (filebuffer.length > 0) {
+      } else if (this.cameraUi && filebuffer.length > 0) {
         this.log.debug('Recording completed (HSV)', this.accessory.displayName);
         this.cameraUi.eventController.triggerEvent('HSV', this.accessory.displayName, true, filebuffer, 'Video');
       }
