@@ -1,6 +1,11 @@
 # Changelog
 All notable changes to this project will be documented in this file.
 
+# v6.0.2 - 2026-12-13
+
+## Bugfixes
+- Redacted camera credentials from FFmpeg command logs
+
 # v5.0.27 - 2022-04-24
 
 ## Bugfixes
