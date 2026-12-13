@@ -87,7 +87,6 @@ export default class RecordingDelegate {
     let audioSourceFound = controller ? controller.media.codecs.audio.length : true;
     let probeAudio = controller?.media.codecs.audio || [];
     let incompatibleAudio = audioSourceFound && !probeAudio.some((codec) => compatibleAudio.test(codec));
-    //let probeTimedOut = controller?.media.codecs.timedout;
 
     if (audioEnabled) {
       if (audioSourceFound) {
@@ -98,7 +97,6 @@ export default class RecordingDelegate {
             'Homebridge'
           );
           acodec = 'libfdk_aac';
-          //vcodec = vcodec === 'copy' ? 'libx264' : vcodec;
         } else if (!incompatibleAudio && !acodec) {
           this.log.debug('Compatible audio stream detected, copying..');
           acodec = 'copy';
@@ -180,7 +178,7 @@ export default class RecordingDelegate {
 
     const width = this.accessory.context.config.hksvConfig?.maxWidth || this.configuration.videoCodec.resolution[0];
     const height = this.accessory.context.config.hksvConfig?.maxHeight || this.configuration.videoCodec.resolution[1];
-    const fps = this.accessory.context.config.hksvConfig?.maxFPS || 25; //this.configuration.videoCodec.resolution[2];
+    const fps = this.accessory.context.config.hksvConfig?.maxFPS || 25;
     const videoBitrate =
       this.accessory.context.config.hksvConfig?.maxBitrate || this.configuration.videoCodec.parameters.bitRate;
     const iFrameInterval = this.configuration.videoCodec.parameters.iFrameInterval;
@@ -189,7 +187,6 @@ export default class RecordingDelegate {
       videoArguments.push('-vcodec', 'copy');
     } else {
       videoArguments.push(
-        //'-an',
         '-sn',
         '-dn',
         '-vcodec',
@@ -202,23 +199,10 @@ export default class RecordingDelegate {
         level,
         '-b:v',
         `${videoBitrate}k`,
-        //'-bufsize',
-        //`${2 * videoBitrate}k`,
-        //'-maxrate',
-        //`${videoBitrate}k`,
-        //'-r',
-        //`${fps}`,
         '-vf',
-        //`scale=w=${width}:h=${height}:force_original_aspect_ratio=1,pad=${width}:${height}:(ow-iw)/2:(oh-ih)/2`,
         `framerate=fps=${fps}*1000/1001,scale=w=${width}:h=${height}:force_original_aspect_ratio=1,pad=${width}:${height}:(ow-iw)/2:(oh-ih)/2`,
-        //'-fflags',
-        //'+genpts+discardcorrupt',
-        //'-reset_timestamps',
-        //'1',
         '-force_key_frames',
         `expr:gte(t,n_forced*${iFrameInterval / 1000})`
-        //'-vsync',
-        //'2'
       );
 
       if (this.accessory.context.config.hksvConfig?.encoderOptions) {
@@ -314,13 +298,9 @@ export default class RecordingDelegate {
     }
   }
 
-  // eslint-disable-next-line no-unused-vars
-  updateRecordingActive(active) {
-    //this.log.debug(`Recording: ${active}`, this.accessory.displayName);
-  }
+  updateRecordingActive() {}
 
   updateRecordingConfiguration(configuration) {
-    //this.log.debug(`Updating recording configuration: ${JSON.stringify(configuration)}`, this.accessory.displayName);
     this.configuration = configuration;
   }
 

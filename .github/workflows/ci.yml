@@ -1,5 +1,8 @@
 name: CI
 
+permissions:
+  contents: read
+
 on:
   push:
     branches:
@@ -57,3 +60,38 @@ jobs:
         run: npm run build
         env:
           NODE_OPTIONS: --openssl-legacy-provider
+
+  homebridge-compatibility:
+    name: Homebridge ${{ matrix.homebridge-version }} / Node.js ${{ matrix.node-version }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      matrix:
+        homebridge-version:
+          - 1.6.0
+          - 1.11.4
+          - 2.0.0
+        node-version:
+          - 22
+          - 24
+
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: ${{ matrix.node-version }}
+          cache: npm
+          cache-dependency-path: package-lock.json
+
+      - name: Install plugin dependencies
+        run: npm ci --ignore-scripts
+
+      - name: Install Homebridge release
+        run: npm install --no-save --package-lock=false --ignore-scripts --no-audit --no-fund homebridge@${{ matrix.homebridge-version }}
+
+      - name: Run compatibility tests
+        run: npm test

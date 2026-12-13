@@ -6,7 +6,7 @@ import { fileURLToPath } from 'node:url';
 import Config from '../services/config/config.service.js';
 import Logger from '../services/logger/logger.service.js';
 import Handler from '../src/services/handler.service.js';
-import { normalizeFFmpegVersion } from '../services/config/ffmpeg.utils.js';
+import { normalizeFFmpegVersion, redactFFmpegArguments } from '../services/config/ffmpeg.utils.js';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const packageJson = JSON.parse(fs.readFileSync(path.join(root, 'package.json'), 'utf8'));
@@ -126,6 +126,17 @@ test('FFmpeg version normalization supports bundled and git build identifiers', 
   assert.equal(normalizeFFmpegVersion('N-120000-gabcdef'), '5.0.0');
   assert.equal(normalizeFFmpegVersion('not-a-version'), 'not-a-version');
   assert.equal(typeof normalizeFFmpegVersion(), 'undefined');
+});
+
+test('FFmpeg command arguments redact URL credentials for logging', () => {
+  const arguments_ = ['-i', 'rtsp://camera-user:camera-pass@camera.local/stream', 'https://camera.local/stream'];
+
+  assert.deepEqual(redactFFmpegArguments(arguments_), [
+    '-i',
+    'rtsp://<redacted>@camera.local/stream',
+    'https://camera.local/stream',
+  ]);
+  assert.equal(arguments_[1], 'rtsp://camera-user:camera-pass@camera.local/stream');
 });
 
 test('all FFmpeg argument compatibility checks receive normalized version strings', () => {

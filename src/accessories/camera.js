@@ -14,15 +14,13 @@ import FfmpegProcess from '../services/ffmpeg.service.js';
 import RecordingDelegate from '../services/recording.service.js';
 
 import Ping from 'camera.ui/src/common/ping.js';
-import { normalizeFFmpegVersion } from '../../services/config/ffmpeg.utils.js';
+import { normalizeFFmpegVersion, redactFFmpegArguments } from '../../services/config/ffmpeg.utils.js';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 
-//const maxstreamsImage = path.resolve(__dirname, '..', 'thumbs', 'maxstreams_cameraui.png');
 const offlineImage = path.resolve(__dirname, '..', 'thumbs', 'offline_cameraui.png');
 const privacyImage = path.resolve(__dirname, '..', 'thumbs', 'privacy_cameraui.png');
 
-//const maxstreamsImageInBytes = fs.readFileSync(maxstreamsImage);
 const offlineImageInBytes = fs.readFileSync(offlineImage);
 const privacyImageInBytes = fs.readFileSync(privacyImage);
 
@@ -297,7 +295,7 @@ export default class CameraDelegate {
       ffmpegArguments.push('-f', 'image2', '-');
 
       this.log.debug(
-        `Snapshot command: ${this.config.options.videoProcessor} ${ffmpegArguments.join(' ')}`,
+        `Snapshot command: ${this.config.options.videoProcessor} ${redactFFmpegArguments(ffmpegArguments).join(' ')}`,
         this.accessory.displayName
       );
 
@@ -380,7 +378,7 @@ export default class CameraDelegate {
       ffmpegArguments.push('-f', 'image2', '-');
 
       this.log.debug(
-        `Resize command: ${this.config.options.videoProcessor} ${ffmpegArguments.join(' ')}`,
+        `Resize command: ${this.config.options.videoProcessor} ${redactFFmpegArguments(ffmpegArguments).join(' ')}`,
         this.accessory.displayName
       );
 
@@ -522,16 +520,6 @@ export default class CameraDelegate {
           }
         }
       }
-
-      /*if (!prebufferInput) {
-        const allowStream = controller ? controller.session.requestSession() : true;
-
-        if (!allowStream) {
-          // maxStream reached
-          ffmpegInput = ['-re', '-loop', '1', '-i', maxstreamsImage];
-          inputChanged = true;
-        }
-      }*/
 
       let audioSourceFound = controller ? controller.media.codecs.audio.length : videoConfig.audio;
 
@@ -827,9 +815,6 @@ export default class CameraDelegate {
       }
 
       this.ongoingSessions.delete(sessionId);
-
-      //const controller = this.cameraUi.cameraController.get(this.accessory.displayName);
-      //controller?.session.closeSession();
 
       this.log.info('Stopped video stream.', this.accessory.displayName);
     }

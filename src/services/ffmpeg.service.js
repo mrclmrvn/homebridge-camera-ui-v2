@@ -4,12 +4,13 @@ import readline from 'readline';
 import { spawn } from 'child_process';
 
 import Logger from '../../services/logger/logger.service.js';
+import { redactFFmpegArguments } from '../../services/config/ffmpeg.utils.js';
 
 export default class FfmpegProcess {
   constructor(cameraName, videoDebug, sessionId, videoProcessor, command, delegate, callback) {
     this.log = Logger.log;
 
-    this.log.debug(`Stream command: ${videoProcessor} ${command.join(' ')}`, cameraName);
+    this.log.debug(`Stream command: ${videoProcessor} ${redactFFmpegArguments(command).join(' ')}`, cameraName);
 
     let started = false;
     const startTime = Date.now();
