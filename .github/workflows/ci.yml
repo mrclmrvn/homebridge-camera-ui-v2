@@ -58,8 +58,6 @@ jobs:
 
       - name: Build UI
         run: npm run build
-        env:
-          NODE_OPTIONS: --openssl-legacy-provider
 
   homebridge-compatibility:
     name: Homebridge ${{ matrix.homebridge-version }} / Node.js ${{ matrix.node-version }}

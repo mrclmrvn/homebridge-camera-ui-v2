@@ -38,15 +38,9 @@ jobs:
 
       - name: Build package
         run: npm run build
-        env:
-          NODE_OPTIONS: --openssl-legacy-provider
       - name: Publish prerelease with beta tag
         if: github.event.release.prerelease
         run: npm publish --access public --tag beta
-        env:
-          NODE_OPTIONS: --openssl-legacy-provider
       - name: Publish stable release with latest tag
         if: ${{ !github.event.release.prerelease }}
         run: npm publish --access public --tag latest
-        env:
-          NODE_OPTIONS: --openssl-legacy-provider
