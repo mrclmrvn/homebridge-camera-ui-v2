@@ -1,6 +1,12 @@
 # Changelog
 All notable changes to this project will be documented in this file.
 
+# v6.0.3 - 2026-12-14
+
+## Other Changes
+- Upgraded the UI build pipeline to Vue CLI 5 and webpack 5 while retaining Vue 2 and Vuetify 2
+- Removed the OpenSSL legacy provider workaround from CI and npm publishing builds
+
 # v6.0.2 - 2026-12-13
 
 ## Bugfixes
