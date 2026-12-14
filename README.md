@@ -1,5 +1,5 @@
 <p align="center">
-    <img src="https://raw.githubusercontent.com/homebridge/branding/master/logos/homebridge-color-round-stylized.png" width="280">
+    <img src="./images/logo_hb.png" width="280" alt="camera.ui for Homebridge">
 </p>
 
 # @mrclmrvn/homebridge-camera-ui-v2
