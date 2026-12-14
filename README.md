@@ -14,6 +14,8 @@ Forked from [SeydX/homebridge-camera-ui](https://github.com/SeydX/homebridge-cam
 
 **@mrclmrvn/homebridge-camera-ui-v2** allows you to expose cameras from [camera.ui](https://github.com/seydx/camera.ui) to HomeKit via Homebridge. camera.ui does not need to be installed separately. It is installed right away with the plugin.
 
+**Vibe-coded with an AI Agent:** This version is being developed with help from an AI Agent. Changes are built and tested on Node.js 22, 24, and 26 before release. Please review the changes and report any problems you find.
+
 **camera.ui** is a NVR like PWA to control your RTSP capable cameras with:
 
 - **Live Streams** on Web
