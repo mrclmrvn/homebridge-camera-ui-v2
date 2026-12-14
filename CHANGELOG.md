@@ -1,6 +1,12 @@
 # Changelog
 All notable changes to this project will be documented in this file.
 
+# v6.0.4 - 2026-12-14
+
+## Bugfixes
+- Fixed a child bridge crash when FFmpeg command arguments contain non-string values
+- Fixed audio stream mapping arguments for HomeKit streaming
+
 # v6.0.3 - 2026-12-14
 
 ## Other Changes

@@ -26,7 +26,7 @@ function sourceFiles(directory) {
 
 test('package metadata declares the Homebridge and Node.js compatibility range', () => {
   assert.equal(packageJson.name, '@mrclmrvn/homebridge-camera-ui-v2');
-  assert.equal(packageJson.version, '6.0.3');
+  assert.equal(packageJson.version, '6.0.4');
   assert.equal(packageJson.engines.homebridge, '^1.6.0 || ^2.0.0');
   assert.equal(packageJson.engines.node, '^22.12.0 || ^24 || ^26');
   assert.equal(packageLock.name, packageJson.name);
