@@ -16,4 +16,6 @@ export const normalizeFFmpegVersion = (version) => {
 };
 
 export const redactFFmpegArguments = (arguments_) =>
-  arguments_.map((argument) => argument.replace(/([a-z][\d+.a-z-]*:\/\/)[^\s/]*@/gi, '$1<redacted>@'));
+  arguments_
+    .flat(Number.POSITIVE_INFINITY)
+    .map((argument) => String(argument).replace(/([a-z][\d+.a-z-]*:\/\/)[^\s/]*@/gi, '$1<redacted>@'));

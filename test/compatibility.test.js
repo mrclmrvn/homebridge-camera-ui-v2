@@ -139,6 +139,10 @@ test('FFmpeg command arguments redact URL credentials for logging', () => {
   assert.equal(arguments_[1], 'rtsp://camera-user:camera-pass@camera.local/stream');
 });
 
+test('FFmpeg command argument redaction accepts mixed and nested values', () => {
+  assert.deepEqual(redactFFmpegArguments(['-r', 30, ['-map', '0:a:0']]), ['-r', '30', '-map', '0:a:0']);
+});
+
 test('all FFmpeg argument compatibility checks receive normalized version strings', () => {
   const callSites = [
     path.join(root, 'homebridge-ui/server.js'),

@@ -635,7 +635,7 @@ export default class CameraDelegate {
           request.audio.codec === this.api.hap.AudioStreamingCodecType.AAC_ELD
         ) {
           if (videoConfig.mapaudio && !prebufferInput) {
-            ffmpegArguments.push('-map', videoConfig.mapaudio.split(/\s+/));
+            ffmpegArguments.push('-map', ...videoConfig.mapaudio.split(/\s+/));
           } else {
             ffmpegArguments.push('-vn', '-sn', '-dn');
           }
