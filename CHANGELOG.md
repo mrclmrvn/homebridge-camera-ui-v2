@@ -1,6 +1,11 @@
 # Changelog
 All notable changes to this project will be documented in this file.
 
+# v6.0.6 - 2026-12-16
+
+## Bugfixes
+- Fixed camera settings being lost when disabling a camera in Homebridge plugin settings
+
 # v6.0.5 - 2026-12-16
 
 ## Bugfixes
