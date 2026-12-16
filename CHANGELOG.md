@@ -1,6 +1,11 @@
 # Changelog
 All notable changes to this project will be documented in this file.
 
+# v6.0.5 - 2026-12-16
+
+## Bugfixes
+- Fixed buffer handling for camera previews in Homebridge plugin settings
+
 # v6.0.4 - 2026-12-14
 
 ## Bugfixes

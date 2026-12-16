@@ -34,7 +34,7 @@ export default {
     this.cameras.forEach((camera) => {
       window.homebridge.addEventListener(`stream/${camera.name}`, (buffer) => {
         if (this.player && this.player.name === camera.name) {
-          this.player.source.write(buffer.data.data);
+          this.player.source.write(new Uint8Array(buffer.data.data));
         }
       });
     });
