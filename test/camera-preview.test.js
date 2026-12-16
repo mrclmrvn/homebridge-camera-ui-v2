@@ -5,7 +5,8 @@ import vm from 'node:vm';
 
 test('camera preview delivers serialized stream chunks as byte buffers', async () => {
   const component = fs.readFileSync(new URL('../homebridge-ui/ui/src/views/Cameras.vue', import.meta.url), 'utf8');
-  const script = component.match(/<script>([\S\s]*?)<\/script>/)[1];
+  const scriptStart = component.indexOf('<script>') + '<script>'.length;
+  const script = component.slice(scriptStart, component.indexOf('</script>', scriptStart));
   const listeners = new Map();
   const context = {
     module: { exports: {} },
