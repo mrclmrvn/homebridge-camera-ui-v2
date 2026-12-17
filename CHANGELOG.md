@@ -1,6 +1,11 @@
 # Changelog
 All notable changes to this project will be documented in this file.
 
+# v6.0.7 - 2026-12-17
+
+## Other Changes
+- Mark disabled cameras in the preview list and ask for confirmation before previewing them
+
 # v6.0.6 - 2026-12-16
 
 ## Bugfixes
