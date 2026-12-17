@@ -4,7 +4,10 @@
   div(v-else-if="cameras.length")
     v-expansion-panels(v-model="cameraPanel" accordion readonly)
       v-expansion-panel(v-for="(camera, index) in cameras" :key="camera.name" @click="showCamera(camera, index)")
-        v-expansion-panel-header {{ camera.name }}
+        v-expansion-panel-header
+          .camera-header
+            span {{ camera.name }}
+            v-chip(v-if="camera.disable" small label) Disabled
         v-expansion-panel-content
           canvas.canvas(:ref="camera.name" width="1280" height="720")
   .text-muted(v-else) No Cameras :(
@@ -126,6 +129,14 @@ export default {
 </script>
 
 <style scoped>
+.camera-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-right: 12px;
+}
+
 .canvas {
   background: #000000;
   margin: 0;
