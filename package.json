@@ -44,6 +44,10 @@
     {
       "type": "paypal",
       "url": "https://paypal.me/mrclmrvn"
+    },
+    {
+      "type": "kofi",
+      "url": "https://ko-fi.com/mrclmrvn"
     }
   ],
   "homepage": "https://github.com/mrclmrvn/homebridge-camera-ui-v2#readme",
