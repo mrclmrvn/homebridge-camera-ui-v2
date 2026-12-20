@@ -412,7 +412,7 @@ Thank you for using camera.ui and to all who support this project! This version 
 ---
 
 <p align="center">
-If you like <a href="https://github.com/mrclmrvn/homebridge-camera-ui-v2" target="_blank" ><b>hombebride-camera-ui</b></a> please consider starring the project on GitHub or <a href="https://www.paypal.com/seydx" target="_blank" ><b>donating via PayPal</b></a>.
+If you like <a href="https://github.com/mrclmrvn/homebridge-camera-ui-v2" target="_blank" ><b>hombebride-camera-ui</b></a> please consider starring the project on GitHub or <a href="https://paypal.me/mrclmrvn" target="_blank" ><b>donating via PayPal</b></a>.
 </p>
 
 ---
