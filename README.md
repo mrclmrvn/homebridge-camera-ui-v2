@@ -10,7 +10,7 @@ Forked from [SeydX/homebridge-camera-ui](https://github.com/SeydX/homebridge-cam
 [![npm](https://img.shields.io/npm/dt/%40mrclmrvn%2Fhomebridge-camera-ui-v2.svg?style=flat-square)](https://www.npmjs.com/package/@mrclmrvn/homebridge-camera-ui-v2)
 [![GitHub last commit](https://img.shields.io/github/last-commit/mrclmrvn/homebridge-camera-ui-v2.svg?style=flat-square)](https://github.com/mrclmrvn/homebridge-camera-ui-v2)
 [![Discord](https://img.shields.io/discord/432663330281226270?color=728ED5&logo=discord&label=discord)](https://discord.gg/wFQYHSeXRt)
-[![Donate](https://img.shields.io/badge/Donate-PayPal-blue.svg?style=flat-square&maxAge=2592000)](https://www.paypal.com/cgi-bin/webscr?cmd=_s-xclick&hosted_button_id=NP4T3KASWQLD8)
+[![Donate](https://img.shields.io/badge/Donate-PayPal-blue.svg?style=flat-square&maxAge=2592000)](https://paypal.me/mrclmrvn)
 
 **@mrclmrvn/homebridge-camera-ui-v2** allows you to expose cameras from [camera.ui](https://github.com/seydx/camera.ui) to HomeKit via Homebridge. camera.ui does not need to be installed separately. It is installed right away with the plugin.
 
