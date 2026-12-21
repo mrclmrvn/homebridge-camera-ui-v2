@@ -299,7 +299,7 @@ This plugin has been verified to work with the following apps/systems:
 - Apple Home
 - All 3rd party apps like Elgato Eve etc
 - Homebridge >= v1.6.0 (including Homebridge v2)
-- Node.js 22.12 or later on the 22.x line, or 24.x or 26.x
+- Node.js 22.20 or later on the 22.x line, or 24.x or 26.x
 
 ### What you need for HomeKit Secure Video
 
